@@ -239,9 +239,7 @@
     <!-- Links/Buttons -->
     <div class="links">
       {% if entry.arxiv %}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button"
-          ><i class="ai ai-arxiv"></i> arXiv</a
-        >
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button"><i class="ai ai-arxiv"></i> arXiv</a>
       {% endif %}
       {% if entry.pdf %}
         {% if entry.pdf contains '://' %}

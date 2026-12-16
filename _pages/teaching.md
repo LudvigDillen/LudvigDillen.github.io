@@ -9,15 +9,16 @@ calendar: true
 ---
 
 ## Courses
+
 ##### Lund University
-2026      - [Mathematical Modelling (FMAB40)](https://kurser.lth.se/lot/course-syllabus/26_27/FMAB40) (Teaching Assistant)
+
+2026 - [Mathematical Modelling (FMAB40)](https://kurser.lth.se/lot/course-syllabus/26_27/FMAB40) (Teaching Assistant)
 
 2024-2026 - [Computer Vision (FMAN95)](https://kurser.lth.se/lot/course/FMAN95) (Teaching Assistant and Grader)
 
 2024-2026 - [Machine Learning (FMAN45)](https://kurser.lth.se/lot/course/FMAN45) (Teaching Assistant and Grader)
 
 2024-2025 - [Calculus in One Variable B1 (FMAB65)](https://kurser.lth.se/lot/course/FMAB65) (Teaching Assistant and Grader)
-
 
 ##### Linköping University
 
@@ -40,15 +41,16 @@ And some additional courses in linear systems or digital communication I've forg
 ## MSc Theses
 
 ##### Ongoing
-   - 2026 Johan Viklund, internal: *Deformable Convolutions for Feature Learning* ...
+
+- 2026 Johan Viklund, internal: _Deformable Convolutions for Feature Learning_ ...
 
 ##### Previous
 
-   - 2026 Shuying Liu & Jia Gu, internal: LightGlu3D: Feature Matching between 2D and 3D
-   - 2026 Keming Jiao, Sony: [4D Sports Scene Reconstruction: From Motion Capture System to Free-Viewpoint Video using Gaussian Splatting](https://lup.lub.lu.se/student-papers/record/9231164/file/9234134.pdf)
-   - 2025 Arvid Norinder & Hjalmar Sandblom, Polarmist: [Panoramic Skyline Matching for Geo-Localization in Archipelagic Environments](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9215745&fileOId=9215746)
-   - 2025 Simon Berntsson, internal: Neural Motion Averaging for Visual Localization with Graph Attention Networks
-   - 2024-2025 Johanna Lidholm, internal: [Robust Visual Localization through Covisibility-Guided
-2D-3D Matching with Fused Descriptors](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9191414&fileOId=9191416)
-   - 2024-2025 Axel Ahlin, Axis: [Estimating Infrared-to-Visible Light Ratio in Images Using Gradient-Boosted Decision Trees and Multilayer Perceptrons](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9185839&fileOId=9185842)
-   - 2024 Gustav Nirvin, Spiideo: [Ball Tracking in Association Football - Leveraging Player Detections to Locate the Ball Using Graph Attention Networks](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9172881&fileOId=9172882)
+- 2026 Shuying Liu & Jia Gu, internal: LightGlu3D: Feature Matching between 2D and 3D
+- 2026 Keming Jiao, Sony: [4D Sports Scene Reconstruction: From Motion Capture System to Free-Viewpoint Video using Gaussian Splatting](https://lup.lub.lu.se/student-papers/record/9231164/file/9234134.pdf)
+- 2025 Arvid Norinder & Hjalmar Sandblom, Polarmist: [Panoramic Skyline Matching for Geo-Localization in Archipelagic Environments](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9215745&fileOId=9215746)
+- 2025 Simon Berntsson, internal: Neural Motion Averaging for Visual Localization with Graph Attention Networks
+- 2024-2025 Johanna Lidholm, internal: [Robust Visual Localization through Covisibility-Guided
+  2D-3D Matching with Fused Descriptors](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9191414&fileOId=9191416)
+- 2024-2025 Axel Ahlin, Axis: [Estimating Infrared-to-Visible Light Ratio in Images Using Gradient-Boosted Decision Trees and Multilayer Perceptrons](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9185839&fileOId=9185842)
+- 2024 Gustav Nirvin, Spiideo: [Ball Tracking in Association Football - Leveraging Player Detections to Locate the Ball Using Graph Attention Networks](https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9172881&fileOId=9172882)

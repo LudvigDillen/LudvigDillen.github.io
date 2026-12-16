@@ -93,8 +93,7 @@ body {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(620px 320px at 12% -4%, var(--glow-1), transparent 70%),
-      radial-gradient(520px 300px at 88% 6%, var(--glow-2), transparent 70%);
+      radial-gradient(620px 320px at 12% -4%, var(--glow-1), transparent 70%), radial-gradient(520px 300px at 88% 6%, var(--glow-2), transparent 70%);
   }
 
   // Faint dot grid that fades out downwards.
