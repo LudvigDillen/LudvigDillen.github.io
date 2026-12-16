@@ -379,6 +379,12 @@ ninja.data = [{
           section: "News",},{id: "news-second-place-in-structured-semantic-3d-reconstruction-s23dr-challenge-2026-paper-code",
           title: 'Second place in Structured Semantic 3D Reconstruction (S23DR) Challenge 2026 (paper, code)',
           description: "",
+          section: "News",},{id: "news-vggt-μ-lightweight-relative-pose-regression-at-scale-now-on-arxiv-paper-project-page-code",
+          title: 'VGGT-μ: Lightweight Relative Pose Regression at Scale now on arXiv (paper, project page,...',
+          description: "",
+          section: "News",},{id: "news-deco-training-free-basis-maps-for-depth-correction-now-on-arxiv-paper-code",
+          title: 'DeCo: Training-Free Basis Maps for Depth Correction now on arXiv (paper, code)',
+          description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
           description: "with background image",
@@ -439,7 +445,7 @@ ninja.data = [{
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("/assets/pdf/CV.pdf", "_blank");
+          window.open("/cv/cv.pdf", "_blank");
         },
       },{
         id: 'social-email',
