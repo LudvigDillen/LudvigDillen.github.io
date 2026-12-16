@@ -952,3 +952,258 @@ footer.sticky-bottom {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
+
+/* ---------------------------------------------------------------------------
+ * Project pages (_layouts/project.liquid): /DeCo/, /ON3R/, ...
+ * Each page sets its own two accent colours in front matter.
+ * ------------------------------------------------------------------------- */
+
+.proj {
+  --proj-a: var(--proj-a-light);
+  --proj-b: var(--proj-b-light);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+html[data-theme="dark"] .proj {
+  --proj-a: var(--proj-a-dark);
+  --proj-b: var(--proj-b-dark);
+}
+
+.proj-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 3.5rem 0 3.25rem;
+  text-align: center;
+}
+
+.proj-hero-glow {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: -1;
+  width: min(760px, 100vw);
+  height: 360px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--proj-a) 18%, transparent), transparent);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.proj-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+
+.proj-badge {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--global-text-color-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.is-accent {
+    border-color: color-mix(in srgb, var(--proj-a) 35%, transparent);
+    background: color-mix(in srgb, var(--proj-a) 10%, transparent);
+    color: var(--proj-a);
+  }
+}
+
+.proj-title {
+  margin: 0;
+}
+
+.proj-name {
+  display: block;
+  padding-bottom: 0.08em;
+  background: linear-gradient(135deg, var(--proj-a), var(--proj-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(3.4rem, 11vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.proj-subtitle {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--global-text-color-light);
+  font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.proj-authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 0.55rem;
+  max-width: 680px;
+  margin: 2rem auto 0;
+  font-size: 0.98rem;
+
+  a {
+    color: var(--global-text-color);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--proj-a);
+      text-decoration: none;
+    }
+  }
+
+  sup {
+    margin-left: 0.1em;
+    color: var(--global-text-color-light);
+    font-size: 0.65em;
+  }
+}
+
+.proj-affils {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.1rem;
+  margin: 0.55rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.88rem;
+
+  sup {
+    margin-right: 0.15em;
+  }
+}
+
+.proj-note {
+  margin: 0.35rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+
+  .pill:hover {
+    border-color: var(--proj-a);
+    color: var(--proj-a);
+  }
+
+  .pill-solid:hover {
+    background: var(--proj-a);
+    color: #fff;
+  }
+}
+
+.proj-teaser {
+  margin: 0 0 3rem;
+
+  img {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+}
+
+.proj-section {
+  padding: 3.2rem 0;
+  border-top: 1px solid var(--global-divider-color);
+  scroll-margin-top: 70px;
+}
+
+.proj-eyebrow {
+  margin-bottom: 0.6rem;
+  color: var(--proj-a);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.proj h2.proj-h2 {
+  margin: 0 0 1.3rem;
+  color: var(--global-text-color);
+  font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.proj-abstract {
+  margin: 0;
+  color: var(--global-text-color);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.proj-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 220px;
+  margin: 1.25rem 0;
+  padding: 1.5rem;
+  border: 1.5px dashed color-mix(in srgb, var(--proj-a) 30%, var(--global-divider-color));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--proj-a) 4%, transparent);
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.proj-todo {
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.proj-bibtex {
+  position: relative;
+
+  pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 12px;
+    background: var(--global-code-bg-color);
+  }
+
+  code {
+    background: none;
+    color: var(--global-text-color);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    white-space: pre;
+  }
+}
+
+@media (max-width: 576px) {
+  .proj-hero {
+    padding-top: 2rem;
+  }
+
+  .proj-section {
+    padding: 2.4rem 0;
+  }
+}

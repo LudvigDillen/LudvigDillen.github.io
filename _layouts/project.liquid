@@ -1,0 +1,115 @@
+---
+layout: default
+---
+{% comment %}
+  Project page for a single paper (e.g. /DeCo/, /ON3R/).
+  The hero, TL;DR, abstract and BibTeX come from the page's front matter;
+  the page body adds the paper-specific sections in between.
+  Lower-case and other spellings of the URL (/deco, /on3r) are sent here
+  by the alias script on the 404 page.
+{% endcomment %}
+<div
+  class="proj"
+  style="--proj-a-light: {{ page.accent.light | default: '#3f51e0' }}; --proj-b-light: {{ page.accent.light_2 | default: '#0d9488' }}; --proj-a-dark: {{ page.accent.dark | default: '#8d9cff' }}; --proj-b-dark: {{ page.accent.dark_2 | default: '#2dd4bf' }};"
+>
+  <header class="proj-hero">
+    <div class="proj-hero-glow" aria-hidden="true"></div>
+
+    {% if page.badges %}
+      <div class="proj-badges">
+        {% for badge in page.badges %}
+          <span class="proj-badge{% if forloop.first %} is-accent{% endif %}">{{ badge }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <h1 class="proj-title">
+      <span class="proj-name">{{ page.title }}</span>
+      {% if page.subtitle -%}
+        <span class="proj-subtitle">{{ page.subtitle }}</span>
+      {%- endif %}
+    </h1>
+
+    <p class="proj-authors">
+      {% for author in page.authors %}
+        <span class="proj-author">
+          {%- if author.url -%}
+            <a href="{{ author.url }}">{{ author.name }}</a>
+          {%- else -%}
+            {{ author.name }}
+          {%- endif -%}
+          {%- if author.affil or author.equal -%}
+            <sup>
+              {{- author.affil -}}
+              {%- if author.equal %}*{% endif -%}
+            </sup>
+          {%- endif -%}
+          {%- unless forloop.last %},{% endunless -%}
+        </span>
+      {% endfor %}
+    </p>
+
+    {% if page.affiliations %}
+      <p class="proj-affils">
+        {% for affiliation in page.affiliations %}
+          <span>
+            {%- if page.affiliations.size > 1 -%}
+              <sup>{{ forloop.index }}</sup>
+            {%- endif -%}
+            {{- affiliation -}}
+          </span>
+        {% endfor %}
+      </p>
+    {% endif %}
+    {% if page.note %}
+      <p class="proj-note">{{ page.note }}</p>
+    {% endif %}
+
+    <div class="proj-links">
+      {% for link in page.links %}
+        <a class="pill{% if forloop.first %} pill-solid{% endif %}" href="{{ link.url }}"><i class="{{ link.icon }}"></i> {{ link.name }}</a>
+      {% endfor %}
+      {% if page.bibtex %}
+        <a class="pill" href="#cite"><i class="fa-solid fa-quote-right"></i> BibTeX</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.teaser %}
+    <figure class="proj-teaser" data-reveal>
+      {% if page.teaser.image %}
+        <img src="{{ page.teaser.image | relative_url }}" alt="{{ page.teaser.alt | default: page.title }}">
+      {% else %}
+        <div class="proj-placeholder"><i class="fa-regular fa-image"></i> {{ page.teaser.placeholder | default: 'Teaser figure' }}</div>
+      {% endif %}
+      {% if page.teaser.caption %}
+        <figcaption>{{ page.teaser.caption }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
+  {% if page.tldr or page.abstract %}
+    <section class="proj-section" id="abstract" data-reveal>
+      <p class="proj-eyebrow">Abstract</p>
+      {% if page.tldr %}
+        <h2 class="proj-h2">{{ page.tldr }}</h2>
+      {% endif %}
+      {% if page.abstract %}
+        <p class="proj-abstract">{{ page.abstract }}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {{ content }}
+
+  {% if page.bibtex %}
+    <section class="proj-section" id="cite" data-reveal>
+      <p class="proj-eyebrow">Cite</p>
+      <h2 class="proj-h2">BibTeX</h2>
+      <div class="proj-bibtex">
+        {% comment %} The theme's code-copy script adds a copy button to this block. {% endcomment %}
+        <pre><code>{{ page.bibtex | strip | xml_escape }}</code></pre>
+      </div>
+    </section>
+  {% endif %}
+</div>
