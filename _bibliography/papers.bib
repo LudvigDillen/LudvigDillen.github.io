@@ -5,7 +5,16 @@
   author={Dill{\'e}n, Ludvig and Cavada, Sebastian and Wadenb{\"a}ck, M{\aa}rten and Heyden, Anders and Felsberg, Michael and Oskarsson, Magnus and Larsson, Viktor},
   journal={arXiv preprint arXiv:2612.24222},
   year={2026},
-  code={https://github.com/LudvigDillen/DeCo}
+  abbr={arXiv 2026},
+  arxiv={2612.24222},
+  code={https://github.com/LudvigDillen/DeCo},
+  preview={deco.webp},
+  preview_hover={deco_hover.webp},
+  preview_caption={After DeCo: lower depth error},
+  tldr={Off-the-shelf depth networks already contain a compact depth basis. We extract it without any training and use it to make feed-forward depth multi-view consistent with only a few parameters per image.},
+  abstract={Feed-forward models can now predict dense depth directly from images, either from a single image (monodepth) or multiple views (feed-forward reconstruction). While robust, the predicted depth maps are not always multi-view consistent. The common approach of correcting them with an affine transform per image is often insufficient as depth errors depend nonlinearly on depth and vary across image regions. Alternatives either refine the depth densely, with millions of parameters per image, or train a dedicated network to predict a low-dimensional depth basis. We show that such a basis can instead be extracted from off-the-shelf depth networks without any training. Since these networks typically predict log depth as a linear combination of the features entering their last layer, dimensionality reduction on these features yields a compact, spatially varying depth parameterization, which we call DeCo. We evaluate DeCo on depth completion using several monodepth models and integrate it into EPO, MP-SfM, and BLASt3R, improving depth accuracy with only a few parameters per image.},
+  bibtex_show={true},
+  selected={true}
 }
 
 @article{dillen2026vggtmu,
@@ -13,9 +22,18 @@
   author={Dill{\'e}n*, Ludvig and Nordstr{\"o}m*, David and Zhang, Xinyue and Lochman, Yaroslava and Heikkil{\"a}, Janne and Kahl, Fredrik and Larsson, Viktor},
   journal={arXiv preprint arXiv:2611.36151},
   year={2026},
+  abbr={arXiv 2026},
+  arxiv={2611.36151},
   code={https://github.com/davnords/vggt-mu},
   website={https://www.davnords.com/vggt-mu},
-  annotation={* Equal contribution}
+  annotation={* Equal contribution},
+  preview={vggtmu.webp},
+  preview_hover={vggtmu_hover.webp},
+  preview_caption={1,500 frames in one forward pass},
+  tldr={A 120M-parameter recurrent pose regressor that scales to thousands of images: 1,500 frames in 4 s using 9 GiB, where VGGT-Ω runs out of memory.},
+  abstract={Estimating camera poses from a set of images is a core problem in 3D vision. Feed-forward reconstruction models, such as VGGT, tackle this problem by jointly predicting camera poses and depth maps in a single forward pass. While powerful, these models' runtime and memory requirements grow rapidly with the number of input images. In practice, many applications, such as visual localization and odometry, require only camera poses. Thus, we propose VGGT-μ, a lightweight recurrent model that replaces feed-forward reconstruction with feed-forward pose regression, scaling to thousands of images thanks to low-resolution input, low parameter count, and no depth prediction. With only 120M parameters, VGGT-μ rivals its bigger brother, VGGT-Ω, on pose benchmarks. Relying on relative pose regression, VGGT-μ handles disconnected view graphs while providing metric poses and information matrices for anisotropic pose averaging. For example, VGGT-μ reconstructs 1,500 frames in 4 seconds using 9 GiB of VRAM, whereas VGGT-Ω runs out of memory and π³ is less accurate despite requiring 18 minutes and 79 GiB.},
+  bibtex_show={true},
+  selected={true}
 }
 
 @article{hanning2026edge,
@@ -23,7 +41,15 @@
   author={Hanning, Gustav and Dill{\'e}n, Ludvig and Astermark, Jonathan and Lidholm, Johanna and Larsson, Viktor},
   journal={arXiv preprint arXiv:2606.02406},
   year={2026},
-  code={https://github.com/ghanning/S23DR}
+  abbr={arXiv 2026},
+  arxiv={2606.02406},
+  code={https://github.com/ghanning/S23DR},
+  award={2nd place, S23DR Challenge @ CVPR 2026},
+  award_url={https://s23dr.github.io/2026/solutions.html},
+  preview={edge.webp},
+  tldr={A DETR-style transformer that decodes 3D roof wireframes directly from sparse SfM point clouds and semantic segmentations.},
+  abstract={This paper presents a competitive solution to the S23DR Challenge 2026, which aims to reconstruct 3D house roof wireframe models from sparse SfM point clouds and ground-level semantic segmentations and depth maps. Our proposed method utilizes an end-to-end Transformer encoder-decoder architecture inspired by DETR. To effectively process the geometric and semantic data, the sparse SfM point cloud input is dynamically subsampled based on semantic priority and augmented with Gestalt and ADE20k class features. To further increase segmentation context, we fuse the point features with additional Gestalt feature encodings which are obtained by projecting the points into latent feature maps produced by a frozen autoencoder. Learned query embeddings are then decoded directly into 3D wireframe edges via cross-attention mechanisms. Evaluated on the "HoHo 22k" dataset, our approach significantly outperforms both handcrafted and learned baselines, achieving a Hybrid Structure Score (HSS) of 0.6476 and securing the second-highest position on the challenge's private leaderboard.},
+  bibtex_show={true}
 }
 
 @InProceedings{Lidholm_2026_CVPR,
@@ -33,7 +59,14 @@
     month     = {June},
     year      = {2026},
     pages     = {338-347},
-    code      = {https://github.com/jojjo99/active_exploration}
+    abbr      = {CVPR 2026 Findings},
+    pdf       = {https://openaccess.thecvf.com/content/CVPR2026F/papers/Lidholm_Active_Exploration_for_Sparse_Visual_Localization_CVPRF_2026_paper.pdf},
+    supp      = {https://openaccess.thecvf.com/content/CVPR2026F/supplemental/Lidholm_Active_Exploration_for_CVPRF_2026_supplemental.pdf},
+    code      = {https://github.com/jojjo99/active_exploration},
+    preview   = {active.webp},
+    tldr      = {2D-3D localization that actively explores different parts of the scene to find the region with the most inliers. It matches the accuracy of hierarchical 2D-2D methods at low runtime.},
+    abstract  = {In this paper, we present a pipeline for visual localization using 2D-3D matching, yielding high localization accuracy comparable with hierarchical methods based on 2D-2D matching. This is accomplished through an active exploration strategy, which adaptively explores multiple parts of the scene to find the region that generates the most inlier matches, followed by refining the pose with a pose-to-pixel uncertainty re-matching scheme. To justify our design choices, we conduct extensive ablations demonstrating clear improvements over related approaches. Our method achieves competitive accuracy on the large-scale benchmarks Aachen Day & Night, RobotCar, CMU Seasons, and Gangnam Station, while maintaining a low runtime.},
+    bibtex_show = {true}
 }
 
 @InProceedings{Dillen_2026_CVPR,
@@ -43,7 +76,17 @@
     month     = {June},
     year      = {2026},
     pages     = {21794-21804},
-    code      = {https://github.com/LudvigDillen/ON3R}
+    abbr      = {CVPR 2026},
+    pdf       = {https://openaccess.thecvf.com/content/CVPR2026/papers/Dillen_Sparse-View_Localization_via_Online_Neural_3D_Regression_CVPR_2026_paper.pdf},
+    supp      = {https://openaccess.thecvf.com/content/CVPR2026/supplemental/Dillen_Sparse-View_Localization_via_CVPR_2026_supplemental.pdf},
+    poster    = {https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202026/37203.png?t=1779176476.8928816},
+    video     = {https://www.youtube.com/watch?v=TGc1dTexHQA},
+    code      = {https://github.com/LudvigDillen/ON3R},
+    preview   = {on3r.webp},
+    tldr      = {Localizes a query image against a handful of posed, barely overlapping views, with no pre-built 3D map, by training a small network online to regress 3D points for the query keypoints.},
+    abstract  = {We present ON3R, an online-trained neural regressor addressing sparse-view structureless localization, where database images have limited visual overlap and no pre-built 3D map. Given any sparse matches between a query and a K-tuple of posed database views, ON3R predicts 3D coordinates for matched query keypoints, supervised by database reprojection residuals and a monocular depth prior. Afterwards, the absolute pose of the query is estimated via P3P-RANSAC and refined with lightweight bundle adjustment. Across MegaDepth, Cambridge Landmarks, and a sparsified version of Aachen Day-Night, ON3R outperforms existing methods. ON3R is particularly effective when the data is extremely sparse – we focus on K ≤ 10 database images.},
+    bibtex_show = {true},
+    selected  = {true}
 }
 
 @inproceedings{dillen2025fact,
@@ -53,11 +96,23 @@
   pages={324--337},
   year={2025},
   organization={Springer},
-  code={https://github.com/LudvigDillen/FACT_for_PCMC}
+  abbr={SCIA 2025},
+  arxiv={2504.06627},
+  code={https://github.com/LudvigDillen/FACT_for_PCMC},
+  preview={fact.webp},
+  tldr={Predicts how misaligned two registered lidar point clouds are, recasting alignment checking as multinomial classification with a point transformer and a regression-by-classification loss.},
+  abstract={We present FACT, a method for predicting alignment quality (i.e., registration error) of registered lidar point cloud pairs. This is useful e.g. for quality assurance of large, automatically registered 3D models. FACT extracts local features from a registered pair and processes them with a point transformer-based network to predict a misalignment class. We generalize prior work that study binary alignment classification of registration errors, by recasting it as multinomial misalignment classification. To achieve this, we introduce a custom regression-by-classification loss function that combines the cross-entropy and Wasserstein losses, and demonstrate that it outperforms both direct regression and prior binary classification. FACT successfully classifies point-cloud pairs registered with both the classical ICP and GeoTransformer, while other choices, such as standard point-cloud-quality metrics and registration residuals are shown to be poor choices for predicting misalignment. On a synthetically perturbed point-cloud task introduced by the CorAl method, we show that FACT achieves substantially better performance than CorAl. Finally, we demonstrate how FACT can assist experts in correcting misaligned point-cloud maps.},
+  bibtex_show={true},
+  selected={true}
 }
 
-@misc{dillen2023feature,
+@mastersthesis{dillen2023feature,
   title={Feature-Aware Point Transformer for Point Cloud Alignment Classification: Pose your pose to FACT},
   author={Dill{\'e}n, Ludvig},
-  year={2023}
+  school={Linköping University},
+  year={2023},
+  abbr={MSc Thesis},
+  pdf={https://liu.diva-portal.org/smash/get/diva2:1803604/FULLTEXT01.pdf},
+  preview={thesis.webp},
+  tldr={My master's thesis on learned alignment classification of registered point clouds, which later became FACT.}
 }

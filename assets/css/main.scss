@@ -37,3 +37,6 @@
 @use "font-awesome/brands";
 @use "font-awesome/solid";
 @use "font-awesome/regular";
+
+// Site-specific overrides (palette, hero, publication cards). Keep last.
+@use "custom";

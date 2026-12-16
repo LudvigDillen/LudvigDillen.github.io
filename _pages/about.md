@@ -2,19 +2,17 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='https://portal.research.lu.se/en/persons/ludvig-dill%C3%A9n/'>PhD Student at Lund University</a>. 
+subtitle: <a href='https://portal.research.lu.se/en/persons/ludvig-dill%C3%A9n/'>PhD Student at Lund University</a>.
+eyebrow: PhD student · <a href='https://portal.research.lu.se/en/persons/ludvig-dill%C3%A9n/'>Lund University</a> · <a href='https://www.kth.se/en'>KTH</a>
+tagline: I work on <em>3D computer vision</em>, teaching cameras to find where they are and what the world around them looks like.
 
 profile:
   align: right
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
-  more_info: >
-    <p></p>
-    <p></p>
-    <p></p>
 
-selected_papers: false  # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+selected_papers: true # includes a list of papers marked as "selected={true}"
+social: true # shows the CV / email / Scholar / GitHub / LinkedIn buttons in the header
 
 announcements:
   enabled: true # includes a list of news items

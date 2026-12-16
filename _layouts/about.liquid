@@ -1,76 +1,109 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+<div class="post about-page">
+  <!-- Hero -->
+  <header class="hero">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid">
+      <div class="hero-text">
+        {% if page.eyebrow %}
+          <p class="hero-eyebrow"><span class="hero-dot"></span>{{ page.eyebrow }}</p>
+        {% endif %}
+        <h1 class="hero-name">
+          {% if site.title == 'blank' %}
+            {{ site.first_name }}
+            {{ site.middle_name }}
+            {{ site.last_name }}
+          {% else %}
+            {{ site.title }}
+          {% endif %}
+        </h1>
+        {% if page.tagline %}
+          <p class="hero-tagline">{{ page.tagline }}</p>
+        {% else %}
+          <p class="hero-tagline">{{ page.subtitle }}</p>
+        {% endif %}
+
+        {% if page.social %}
+          <div class="hero-links">
+            {% if site.data.socials.cv_pdf %}
+              <a class="pill pill-solid" href="{{ site.data.socials.cv_pdf | relative_url }}"><i class="fa-regular fa-file-lines"></i> CV</a>
+            {% endif %}
+            {% if site.data.socials.email %}
+              <a class="pill" href="mailto:{{ site.data.socials.email | encode_email }}" title="Email"
+                ><i class="fa-regular fa-envelope"></i> Email</a
+              >
+            {% endif %}
+            {% if site.data.socials.scholar_userid %}
+              <a
+                class="pill"
+                href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+                title="Google Scholar"
+                ><i class="ai ai-google-scholar"></i> Scholar</a
+              >
+            {% endif %}
+            {% if site.data.socials.github_username %}
+              <a class="pill" href="https://github.com/{{ site.data.socials.github_username }}" title="GitHub"
+                ><i class="fa-brands fa-github"></i> GitHub</a
+              >
+            {% endif %}
+            {% if site.data.socials.linkedin_username %}
+              <a class="pill" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" title="LinkedIn"
+                ><i class="fa-brands fa-linkedin"></i> LinkedIn</a
+              >
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if page.profile and page.profile.image %}
+        <div class="hero-photo">
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) 260px, (min-width: 576px) 30vw, 60vw{% endcapture %}
+          {%
+            include figure.liquid loading="eager" path=profile_image_path class="img-fluid hero-photo-img" sizes=sizes alt="Photo of Ludvig Dillén"
+            cache_bust=true
+          %}
+        </div>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    </div>
   </header>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
+    <section class="about-bio" data-reveal>
+      <div class="clearfix">{{ content }}</div>
+    </section>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      <section class="home-section" data-reveal>
+        <h2 class="section-title">
+          <a href="{{ '/news/' | relative_url }}">News</a>
+        </h2>
+        {% include news.liquid limit=true %}
+      </section>
     {% endif %}
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
+      <section class="home-section" data-reveal>
+        <h2 class="section-title">
+          <a href="{{ '/blog/' | relative_url }}">Latest posts</a>
+        </h2>
+        {% include latest_posts.liquid %}
+      </section>
     {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
+      <section class="home-section">
+        <h2 class="section-title" data-reveal>
+          <a href="{{ '/publications/' | relative_url }}">Selected publications</a>
+          <a class="section-more" href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right"></i></a>
+        </h2>
+        {% include selected_papers.liquid %}
+      </section>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
@@ -78,3 +111,5 @@ layout: default
     {% endif %}
   </article>
 </div>
+
+<script defer src="{{ '/assets/js/hero-scene.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
