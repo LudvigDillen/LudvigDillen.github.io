@@ -79,7 +79,7 @@ layout: default
     <figure class="proj-teaser" data-reveal>
       {% if page.teaser.before and page.teaser.after %}
         {% comment %} Before/after slider: drag (or use the arrow keys) to compare. {% endcomment %}
-        <div class="proj-compare" style="--pos: 50%;">
+        <div class="proj-compare" style="--pos: 50%; --pos-r: 50%;">
           <img
             src="{{ page.teaser.after | relative_url }}"
             alt="{{ page.teaser.after_label | strip_html }}"

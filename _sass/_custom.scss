@@ -1239,7 +1239,9 @@ html[data-theme="dark"] .proj {
   position: absolute;
   inset: 0;
   height: 100%;
-  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  // --pos-r is 100% - --pos, set by project-page.js. (The production CSS
+  // minifier breaks var() inside calc(), so avoid calc here.)
+  clip-path: inset(0 var(--pos-r) 0 0);
 }
 
 .proj-compare-label {

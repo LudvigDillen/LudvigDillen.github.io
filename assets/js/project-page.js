@@ -13,6 +13,7 @@
     if (!range) return;
     var update = function () {
       box.style.setProperty("--pos", range.value + "%");
+      box.style.setProperty("--pos-r", 100 - range.value + "%");
     };
     range.addEventListener("input", update);
     update();
