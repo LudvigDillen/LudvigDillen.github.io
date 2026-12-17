@@ -119,10 +119,10 @@ bibtex: |
       <span class="proj-spectrum-name">DeCo</span>
       <span class="proj-spectrum-note">Spatially varying corrections from the network's own features. Like a learned basis, but with no training.</span>
     </div>
-    <div class="proj-spectrum-item">
+    <div class="proj-spectrum-item"> 
       <span class="proj-spectrum-count">1.6M</span>
       <span class="proj-spectrum-name">Dense refinement</span>
-      <span class="proj-spectrum-note">Per-pixel unknowns, held in place only by regularization.</span>
+      <span class="proj-spectrum-note">Per-pixel unknowns.</span>
     </div>
   </div>
   <p class="proj-caption">Depth unknowns per image for three ways of correcting a predicted depth map.</p>
@@ -199,8 +199,7 @@ bibtex: |
     <p class="dx-status">Loading the interactive figure…</p>
   </div>
   <p class="proj-caption">
-    Every setting uses DeCo's refined camera, aligned to the scan. For the entrance, DeCo's coefficients beat any single scale (median 2.8 cm
-    against 3.1 cm). For the cabinet, most of the gain comes from \(\Delta c\). Basis maps are shown from −3σ (blue) to +3σ (red).
+    Every setting uses DeCo's refined camera, aligned to the scan. Basis maps are shown from −3σ (blue) to +3σ (red).
   </p>
 
   <h3 class="proj-h3">What the basis looks like</h3>
