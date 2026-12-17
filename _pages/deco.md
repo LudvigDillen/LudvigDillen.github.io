@@ -25,19 +25,60 @@ links:
   - { name: PDF, url: "https://arxiv.org/pdf/2612.24222", icon: fa-regular fa-file-pdf }
   - { name: Code, url: "https://github.com/LudvigDillen/DeCo", icon: fa-brands fa-github }
 teaser:
-  before: /assets/img/projects/deco/teaser_ff.webp
-  after: /assets/img/projects/deco/teaser_ours.webp
-  width: 946
-  height: 616
-  before_label: "Feed-forward output · F1@5 cm <b>10.8%</b>"
-  after_label: "DeCo · F1@5 cm <b>87.2%</b>"
+  width: 1036
+  height: 690
+  examples_label: ETH3D scene
+  examples:
+    - name: "electro"
+      before: /assets/img/projects/deco/teaser/electro_DSC_9302_vggt.webp
+      after: /assets/img/projects/deco/teaser/electro_DSC_9302_deco.webp
+      thumb: /assets/img/projects/deco/teaser/electro_DSC_9302_thumb.webp
+      before_label: "VGGT-Ω · median error <b>8.1 cm</b>"
+      after_label: "DeCo · median error <b>2.0 cm</b>"
+    - name: "delivery area"
+      before: /assets/img/projects/deco/teaser/delivery_area_DSC_0697_vggt.webp
+      after: /assets/img/projects/deco/teaser/delivery_area_DSC_0697_deco.webp
+      thumb: /assets/img/projects/deco/teaser/delivery_area_DSC_0697_thumb.webp
+      before_label: "VGGT-Ω · median error <b>8.6 cm</b>"
+      after_label: "DeCo · median error <b>2.6 cm</b>"
+    - name: "relief"
+      before: /assets/img/projects/deco/teaser/relief_DSC_0442_vggt.webp
+      after: /assets/img/projects/deco/teaser/relief_DSC_0442_deco.webp
+      thumb: /assets/img/projects/deco/teaser/relief_DSC_0442_thumb.webp
+      before_label: "VGGT-Ω · median error <b>4.0 cm</b>"
+      after_label: "DeCo · median error <b>2.2 cm</b>"
+    - name: "terrace"
+      before: /assets/img/projects/deco/teaser/terrace_DSC_0271_vggt.webp
+      after: /assets/img/projects/deco/teaser/terrace_DSC_0271_deco.webp
+      thumb: /assets/img/projects/deco/teaser/terrace_DSC_0271_thumb.webp
+      before_label: "VGGT-Ω · median error <b>2.2 cm</b>"
+      after_label: "DeCo · median error <b>2.1 cm</b>"
+    - name: "terrains"
+      before: /assets/img/projects/deco/teaser/terrains_DSC_0651_vggt.webp
+      after: /assets/img/projects/deco/teaser/terrains_DSC_0651_deco.webp
+      thumb: /assets/img/projects/deco/teaser/terrains_DSC_0651_thumb.webp
+      before_label: "VGGT-Ω · median error <b>2.1 cm</b>"
+      after_label: "DeCo · median error <b>1.9 cm</b>"
+    - name: "playground"
+      before: /assets/img/projects/deco/teaser/playground_DSC_0586_vggt.webp
+      after: /assets/img/projects/deco/teaser/playground_DSC_0586_deco.webp
+      thumb: /assets/img/projects/deco/teaser/playground_DSC_0586_thumb.webp
+      before_label: "VGGT-Ω · median error <b>1.4 cm</b>"
+      after_label: "DeCo · median error <b>1.1 cm</b>"
+    - name: "office"
+      before: /assets/img/projects/deco/teaser/office_DSC_0239_vggt.webp
+      after: /assets/img/projects/deco/teaser/office_DSC_0239_deco.webp
+      thumb: /assets/img/projects/deco/teaser/office_DSC_0239_thumb.webp
+      before_label: "VGGT-Ω · median error <b>4.2 cm</b>"
+      after_label: "DeCo · median error <b>4.6 cm</b>"
   colorbar: { min: "0", max: "≥ 10 cm", label: "distance to laser scan" }
   caption: >-
-    Depth error of one image from a 45-image ETH3D scene, before and after DeCo. Drag to compare. With a median of four depth parameters per image and
-    3.0 s of joint refinement, the scene-level F1 at 5 cm rises from 40.2% to 58.0%.
+    Distance to the laser scan for every pixel, in the image's own view: VGGT-Ω's depth and cameras on the left, DeCo's after joint refinement on
+    the right. Drag to compare, and pick a scene below. The images are the ones shown in the paper, including two near-ties and one image where
+    DeCo is worse (office).
 highlights:
   - { value: "≈ 4", label: "depth parameters per image (median, ETH3D)" }
-  - { value: "40.2 → 58.0%", label: "scene F1 at 5 cm in the example above" }
+  - { value: "40.2 → 58.0%", label: "scene F1 at 5 cm on electro, the first example above" }
   - { value: "3.0 s", label: "to refine the depth and cameras of 45 images" }
   - { value: "17 vs 1.6M", label: "depth unknowns per image vs. dense refinement in MP-SfM" }
 tldr: Off-the-shelf depth networks already contain a compact depth basis. DeCo extracts it, without any training.
@@ -115,6 +156,53 @@ bibtex: |
     </div>
   </div>
 
+  <h3 class="proj-h3">Try it: correct a depth map with a few numbers</h3>
+  <p>
+    VGGT-Ω's depth for one image of the ETH3D <i>electro</i> scene. Each slider weights one basis map: \(\Delta c\) scales the whole depth map,
+    and each \(\beta_k\) bends it in the shape of its map. The error is the distance of every pixel's 3D point to the laser scan, computed live
+    in your browser. <b>DeCo</b> sets the coefficients that the multi-view refinement found without seeing the scan, <b>Replay</b> follows
+    Levenberg–Marquardt's path to them, and <b>Fit to scan</b> shows the best this basis can do for the image.
+  </p>
+  <div class="dx" data-src="/assets/data/deco/explorer/electro_DSC_9260">
+    <div class="dx-picks" role="group" aria-label="Image">
+      <button type="button" class="dx-pick" aria-pressed="true" data-src="/assets/data/deco/explorer/electro_DSC_9260">
+        <img src="/assets/data/deco/explorer/electro_DSC_9260.jpg" alt="" width="72" height="48" loading="lazy"> Entrance · 8 maps
+      </button>
+      <button type="button" class="dx-pick" aria-pressed="false" data-src="/assets/data/deco/explorer/electro_DSC_9280">
+        <img src="/assets/data/deco/explorer/electro_DSC_9280.jpg" alt="" width="72" height="48" loading="lazy"> Cabinet · 4 maps
+      </button>
+    </div>
+    <div class="dx-views">
+      <figure class="dx-view">
+        <canvas class="dx-photo" width="518" height="345"></canvas>
+        <figcaption>Image</figcaption>
+      </figure>
+      <figure class="dx-view">
+        <canvas class="dx-correction" width="518" height="345"></canvas>
+        <figcaption>Depth change <span class="dx-scale is-diverging" aria-hidden="true"></span> <span class="dx-corr-max">±2%</span></figcaption>
+      </figure>
+      <figure class="dx-view">
+        <canvas class="dx-error" width="518" height="345"></canvas>
+        <figcaption>Distance to laser scan <span class="dx-scale is-error" aria-hidden="true"></span> 0–10 cm</figcaption>
+      </figure>
+    </div>
+    <div class="dx-bar">
+      <button type="button" class="dx-play" aria-pressed="false"><i class="fa-solid fa-play"></i> Replay</button>
+      <button type="button" class="dx-reset">VGGT-Ω</button>
+      <button type="button" class="dx-deco">DeCo</button>
+      <button type="button" class="dx-oracle" title="Coefficients fitted to the laser scan, which DeCo never sees">Fit to scan</button>
+      <span class="dx-readout">Median error <b class="dx-median">–</b> · within 5 cm <b class="dx-within">–</b><span class="dx-state"></span></span>
+    </div>
+    <div class="dx-basis">
+      <template><label class="dx-coef"><canvas></canvas><span class="dx-coef-name"></span><output></output><input type="range" value="0"></label></template>
+    </div>
+    <p class="dx-status">Loading the interactive figure…</p>
+  </div>
+  <p class="proj-caption">
+    Every setting uses DeCo's refined camera, aligned to the scan. For the entrance, DeCo's coefficients beat any single scale (median 2.8 cm
+    against 3.1 cm). For the cabinet, most of the gain comes from \(\Delta c\). Basis maps are shown from −3σ (blue) to +3σ (red).
+  </p>
+
   <h3 class="proj-h3">What the basis looks like</h3>
   <p>
     Randomly sampled basis maps for one image. They follow the surfaces and boundaries that the network already represents. Maps framed in teal are
@@ -134,6 +222,43 @@ bibtex: |
   <div id="basis-amd" role="tabpanel" aria-labelledby="basis-tab-amd" hidden>
     <figure class="proj-figure"><a class="proj-paper" href="/assets/img/projects/deco/basis_aerialmegadepth_1.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/basis_aerialmegadepth_1.webp" alt="An AerialMegaDepth image and its DeCo basis maps" width="1800" height="776" loading="lazy"></a></figure>
   </div>
+</section>
+
+<section class="proj-section" id="3d" data-reveal>
+  <p class="proj-eyebrow">In 3D</p>
+  <h2 class="proj-h2">From feed-forward to consistent.</h2>
+  <p class="proj-lead">
+    All 45 images of the ETH3D <i>electro</i> scene lifted to 3D, with VGGT-Ω's depth and cameras and with DeCo's. Every point is one pixel, so
+    the slider moves each point from one reconstruction to the other.
+  </p>
+  <div class="dv" data-src="/assets/data/deco/pointclouds/electro">
+    <div class="dv-stage">
+      <div class="dv-poster">
+        <button type="button" class="dv-load"><i class="fa-solid fa-cube"></i> Load the 3D view <small>5 MB</small></button>
+        <p class="dv-status"></p>
+      </div>
+      <span class="dv-hint">Drag to orbit · scroll to zoom · right-drag to pan</span>
+      <span class="dv-legend">0 <span class="dx-scale is-error" aria-hidden="true"></span> ≥ 10 cm</span>
+    </div>
+    <div class="dv-controls">
+      <div class="dv-morph-row">
+        <button type="button" class="dv-snap-vggt">VGGT-Ω</button>
+        <input class="dv-morph" type="range" min="0" max="1" step="0.01" value="1" aria-label="Morph from VGGT-Ω to DeCo">
+        <button type="button" class="dv-snap-deco">DeCo</button>
+      </div>
+      <div class="dv-toggles">
+        <button type="button" data-dv-color="rgb" aria-pressed="true">Colors</button>
+        <button type="button" data-dv-color="error" aria-pressed="false">Distance to scan</button>
+        <span class="dv-sep" aria-hidden="true"></span>
+        <button type="button" class="dv-gt" aria-pressed="false">Ground truth</button>
+        <button type="button" class="dv-cams" aria-pressed="true">Cameras</button>
+      </div>
+    </div>
+  </div>
+  <p class="proj-caption">
+    Points are thinned to one per 7 cm voxel. Ground truth: the laser-scan depth maps of ETH3D, lifted with the ground-truth cameras. Both
+    reconstructions are aligned to it with a similarity transform fitted on their cameras.
+  </p>
 </section>
 
 <section class="proj-section" id="results" data-reveal>
@@ -296,3 +421,6 @@ bibtex: |
     </figure>
   </div>
 </section>
+
+<script defer src="{{ '/assets/js/deco-explorer.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/deco-viewer.js' | relative_url | bust_file_cache }}"></script>
