@@ -77,7 +77,36 @@ layout: default
 
   {% if page.teaser %}
     <figure class="proj-teaser" data-reveal>
-      {% if page.teaser.image %}
+      {% if page.teaser.before and page.teaser.after %}
+        {% comment %} Before/after slider: drag (or use the arrow keys) to compare. {% endcomment %}
+        <div class="proj-compare" style="--pos: 50%;">
+          <img
+            src="{{ page.teaser.after | relative_url }}"
+            alt="{{ page.teaser.after_label | strip_html }}"
+            width="{{ page.teaser.width }}"
+            height="{{ page.teaser.height }}"
+          >
+          <img
+            class="proj-compare-before"
+            src="{{ page.teaser.before | relative_url }}"
+            alt="{{ page.teaser.before_label | strip_html }}"
+            width="{{ page.teaser.width }}"
+            height="{{ page.teaser.height }}"
+          >
+          <span class="proj-compare-label is-before">{{ page.teaser.before_label }}</span>
+          <span class="proj-compare-label is-after">{{ page.teaser.after_label }}</span>
+          <span class="proj-compare-handle" aria-hidden="true"><i class="fa-solid fa-left-right"></i></span>
+          <input class="proj-compare-range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Drag to compare before and after">
+        </div>
+        {% if page.teaser.colorbar %}
+          <div class="proj-colorbar">
+            <span>{{ page.teaser.colorbar.min }}</span>
+            <span class="proj-colorbar-bar" aria-hidden="true"></span>
+            <span>{{ page.teaser.colorbar.max }}</span>
+            <span class="proj-colorbar-label">{{ page.teaser.colorbar.label }}</span>
+          </div>
+        {% endif %}
+      {% elsif page.teaser.image %}
         <img src="{{ page.teaser.image | relative_url }}" alt="{{ page.teaser.alt | default: page.title }}">
       {% else %}
         <div class="proj-placeholder"><i class="fa-regular fa-image"></i> {{ page.teaser.placeholder | default: 'Teaser figure' }}</div>
@@ -86,6 +115,17 @@ layout: default
         <figcaption>{{ page.teaser.caption }}</figcaption>
       {% endif %}
     </figure>
+  {% endif %}
+
+  {% if page.highlights %}
+    <div class="proj-stats" data-reveal>
+      {% for stat in page.highlights %}
+        <div class="proj-stat">
+          <span class="proj-stat-value">{{ stat.value }}</span>
+          <span class="proj-stat-label">{{ stat.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
   {% endif %}
 
   {% if page.tldr or page.abstract %}
@@ -113,3 +153,5 @@ layout: default
     </section>
   {% endif %}
 </div>
+
+<script defer src="{{ '/assets/js/project-page.js' | relative_url | bust_file_cache }}"></script>

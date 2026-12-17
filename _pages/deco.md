@@ -3,7 +3,7 @@ layout: project
 permalink: /DeCo/
 title: DeCo
 subtitle: Training-Free Basis Maps for Depth Correction
-description: "DeCo: Training-Free Basis Maps for Depth Correction. Project page."
+description: "DeCo extracts a compact depth-correction basis from off-the-shelf depth networks, without training, and uses it to make feed-forward depth multi-view consistent."
 nav: false
 accent:
   light: "#2563eb"
@@ -25,7 +25,21 @@ links:
   - { name: PDF, url: "https://arxiv.org/pdf/2612.24222", icon: fa-regular fa-file-pdf }
   - { name: Code, url: "https://github.com/LudvigDillen/DeCo", icon: fa-brands fa-github }
 teaser:
-  placeholder: "Teaser: depth error before and after DeCo (Fig. 1)"
+  before: /assets/img/projects/deco/teaser_ff.webp
+  after: /assets/img/projects/deco/teaser_ours.webp
+  width: 946
+  height: 616
+  before_label: "Feed-forward output · F1@5 cm <b>10.8%</b>"
+  after_label: "DeCo · F1@5 cm <b>87.2%</b>"
+  colorbar: { min: "0", max: "≥ 10 cm", label: "distance to laser scan" }
+  caption: >-
+    Depth error of one image from a 45-image ETH3D scene, before and after DeCo. Drag to compare. With a median of four depth parameters per image and
+    3.0 s of joint refinement, the scene-level F1 at 5 cm rises from 40.2% to 58.0%.
+highlights:
+  - { value: "≈ 4", label: "depth parameters per image (median, ETH3D)" }
+  - { value: "40.2 → 58.0%", label: "scene F1 at 5 cm in the example above" }
+  - { value: "3.0 s", label: "to refine the depth and cameras of 45 images" }
+  - { value: "17 vs 1.6M", label: "depth unknowns per image vs. dense refinement in MP-SfM" }
 tldr: Off-the-shelf depth networks already contain a compact depth basis. DeCo extracts it, without any training.
 abstract: >-
   Feed-forward models can now predict dense depth directly from images, either from a single image (monodepth) or multiple views (feed-forward
@@ -48,13 +62,237 @@ bibtex: |
 <section class="proj-section" id="method" data-reveal>
   <p class="proj-eyebrow">Method</p>
   <h2 class="proj-h2">A depth basis hiding in the last layer.</h2>
-  <div class="proj-placeholder"><i class="fa-regular fa-image"></i> Method figure: features → PCA → basis maps → corrected depth</div>
-  <p class="proj-todo">To write: why log depth is linear in the last-layer features, and how a few coefficients per image correct it.</p>
+  <p class="proj-lead">
+    Many depth networks end in a linear layer that turns a feature map into log-depth. Correcting that layer for one image is the same as adding a
+    weighted sum of the network's own feature maps to its prediction. DeCo whitens these features per image and keeps the strongest directions as a
+    basis, so each depth map is corrected by a handful of coefficients that are optimized jointly with the cameras.
+  </p>
+  <div class="proj-spectrum">
+    <div class="proj-spectrum-item">
+      <span class="proj-spectrum-count">1–2</span>
+      <span class="proj-spectrum-name">Scale or affine</span>
+      <span class="proj-spectrum-note">Too rigid. Depth errors depend non-linearly on depth and differ between image regions.</span>
+    </div>
+    <div class="proj-spectrum-item is-ours">
+      <span class="proj-spectrum-count">3–30</span>
+      <span class="proj-spectrum-name">DeCo</span>
+      <span class="proj-spectrum-note">Spatially varying corrections from the network's own features. Like a learned basis, but with no training.</span>
+    </div>
+    <div class="proj-spectrum-item">
+      <span class="proj-spectrum-count">1.6M</span>
+      <span class="proj-spectrum-name">Dense refinement</span>
+      <span class="proj-spectrum-note">Per-pixel unknowns, held in place only by regularization.</span>
+    </div>
+  </div>
+  <p class="proj-caption">Depth unknowns per image for three ways of correcting a predicted depth map.</p>
+
+  <figure class="proj-figure proj-wide">
+    <a href="/assets/img/projects/deco/method_overview.webp" target="_blank" rel="noopener" class="proj-paper">
+      <img src="/assets/img/projects/deco/method_overview.webp" alt="DeCo method overview: features entering the last layer of a frozen depth network are whitened per image, the top principal directions form a basis, and Levenberg–Marquardt refines the basis coefficients and cameras jointly." width="2400" height="793" loading="lazy">
+    </a>
+    <figcaption>
+      A frozen feed-forward model predicts depth (and cameras, if multi-view). The features entering its last 1×1 layer are whitened per image, and the
+      top principal directions form the basis. Levenberg–Marquardt optimizes the basis coefficients, a per-image scale and the cameras jointly.
+      Click to enlarge.
+    </figcaption>
+  </figure>
+
+  <div class="proj-cards">
+    <div class="proj-card">
+      <span class="proj-card-step">1</span>
+      <h3>Linear in the features</h3>
+      <p>The last layer maps features to log-depth, \(\log \hat{d} = \mathbf{A}\mathbf{f} + \mathbf{c}\). Correcting \(\mathbf{A}\) per image adds a combination of feature maps to the log-depth, which scales the depth by a positive, spatially varying factor.</p>
+    </div>
+    <div class="proj-card">
+      <span class="proj-card-step">2</span>
+      <h3>Whitened, low-rank basis</h3>
+      <p>A per-image PCA of the features gives uncorrelated basis maps, ranked by explained variance. DeCo keeps enough of them to explain 95% of it, typically 3 to 30 per image.</p>
+    </div>
+    <div class="proj-card">
+      <span class="proj-card-step">3</span>
+      <h3>Joint refinement</h3>
+      <p>The log-depth correction \(\boldsymbol{\beta}^\top\mathbf{z} + \Delta c\) is linear in its coefficients, so its Jacobian is just the basis maps: exact and constant. The network runs once, and Levenberg–Marquardt then refines depth and cameras together.</p>
+    </div>
+  </div>
+
+  <h3 class="proj-h3">What the basis looks like</h3>
+  <p>
+    Randomly sampled basis maps for one image. They follow the surfaces and boundaries that the network already represents. Maps framed in teal are
+    the ones kept at 95% explained variance.
+  </p>
+  <div class="proj-pills" role="tablist" aria-label="Dataset for basis maps">
+    <button type="button" role="tab" id="basis-tab-eth3d" aria-selected="true" aria-controls="basis-eth3d">ETH3D</button>
+    <button type="button" role="tab" id="basis-tab-scannetpp" aria-selected="false" aria-controls="basis-scannetpp">ScanNet++</button>
+    <button type="button" role="tab" id="basis-tab-amd" aria-selected="false" aria-controls="basis-amd">AerialMegaDepth</button>
+  </div>
+  <div id="basis-eth3d" role="tabpanel" aria-labelledby="basis-tab-eth3d">
+    <figure class="proj-figure"><a class="proj-paper" href="/assets/img/projects/deco/basis_eth3d_1.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/basis_eth3d_1.webp" alt="An ETH3D image and its DeCo basis maps" width="1800" height="885" loading="lazy"></a></figure>
+  </div>
+  <div id="basis-scannetpp" role="tabpanel" aria-labelledby="basis-tab-scannetpp" hidden>
+    <figure class="proj-figure"><a class="proj-paper" href="/assets/img/projects/deco/basis_scannetpp_1.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/basis_scannetpp_1.webp" alt="A ScanNet++ image and its DeCo basis maps" width="1800" height="885" loading="lazy"></a></figure>
+  </div>
+  <div id="basis-amd" role="tabpanel" aria-labelledby="basis-tab-amd" hidden>
+    <figure class="proj-figure"><a class="proj-paper" href="/assets/img/projects/deco/basis_aerialmegadepth_1.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/basis_aerialmegadepth_1.webp" alt="An AerialMegaDepth image and its DeCo basis maps" width="1800" height="776" loading="lazy"></a></figure>
+  </div>
 </section>
 
 <section class="proj-section" id="results" data-reveal>
   <p class="proj-eyebrow">Results</p>
-  <h2 class="proj-h2">Better depth with a few parameters per image.</h2>
-  <div class="proj-placeholder"><i class="fa-solid fa-chart-simple"></i> Depth completion results across monodepth models</div>
-  <div class="proj-placeholder"><i class="fa-regular fa-image"></i> Integration into EPO, MP-SfM and BLASt3R</div>
+  <h2 class="proj-h2">More accurate depth from a handful of parameters.</h2>
+  <p class="proj-lead">
+    DeCo replaces the depth parameterization inside existing pipelines. We test it in edge-based multi-view refinement (EPO), incremental SfM
+    (MP-SfM), bundle adjustment (BLASt3R) and sparse depth completion.
+  </p>
+
+  <div class="proj-tabs" role="tablist" aria-label="Experiment">
+    <button type="button" role="tab" id="res-tab-epo" aria-selected="true" aria-controls="res-epo">Multi-view refinement</button>
+    <button type="button" role="tab" id="res-tab-sfm" aria-selected="false" aria-controls="res-sfm">Incremental SfM</button>
+    <button type="button" role="tab" id="res-tab-ba" aria-selected="false" aria-controls="res-ba">Bundle adjustment</button>
+    <button type="button" role="tab" id="res-tab-completion" aria-selected="false" aria-controls="res-completion">Depth completion</button>
+  </div>
+
+  <div id="res-epo" role="tabpanel" aria-labelledby="res-tab-epo" class="proj-panel">
+    <p>
+      Refining VGGT-Ω predictions with EPO's edge-based optimization, with DeCo as the depth model. Pose: AUC at 5°. Depth: F1 at increasing distance
+      thresholds. Time in seconds on one A100, without the VGGT-Ω forward pass that all methods share. Below each table are selected example error maps;
+      randomly sampled ones are in the paper's supplementary material.
+    </p>
+    <div class="proj-pills" role="tablist" aria-label="Dataset for multi-view refinement">
+      <button type="button" role="tab" id="epo-tab-eth3d" aria-selected="true" aria-controls="epo-eth3d">ETH3D</button>
+      <button type="button" role="tab" id="epo-tab-scannetpp" aria-selected="false" aria-controls="epo-scannetpp">ScanNet++</button>
+      <button type="button" role="tab" id="epo-tab-amd" aria-selected="false" aria-controls="epo-amd">AerialMegaDepth</button>
+    </div>
+
+    <div id="epo-eth3d" role="tabpanel" aria-labelledby="epo-tab-eth3d">
+      <div class="proj-table-wrap">
+        <table class="proj-table">
+          <thead>
+            <tr><th rowspan="2">Method</th><th>Pose (%) ↑</th><th colspan="4">Depth F1 (%) ↑</th><th rowspan="2">Time (s) ↓</th></tr>
+            <tr><th>5°</th><th>2 cm</th><th>5 cm</th><th>10 cm</th><th>20 cm</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VGGT-Ω</td><td>66.3</td><td class="is-second">24.0</td><td>53.4</td><td>72.8</td><td>84.6</td><td>–</td></tr>
+            <tr><td>VGGT-Ω + BA</td><td class="is-best">84.6</td><td>23.5</td><td class="is-second">55.2</td><td class="is-second">75.7</td><td class="is-second">85.8</td><td>90.8</td></tr>
+            <tr><td>EPO</td><td>78.2</td><td>21.4</td><td>54.4</td><td>74.9</td><td>85.2</td><td class="is-best">1.9</td></tr>
+            <tr><td>EPO + Any2Full</td><td>78.2</td><td>19.3</td><td>48.5</td><td>68.6</td><td>80.7</td><td>6.6</td></tr>
+            <tr class="is-ours"><td>DeCo</td><td class="is-second">79.3</td><td class="is-best">26.1</td><td class="is-best">58.8</td><td class="is-best">76.4</td><td class="is-best">86.4</td><td class="is-second">2.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="proj-figure proj-wide"><a class="proj-paper" href="/assets/img/projects/deco/errors_eth3d_1.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/errors_eth3d_1.webp" alt="Depth error maps on an ETH3D facade for VGGT-Ω, EPO + Any2Full and DeCo" width="2047" height="428" loading="lazy"></a></figure>
+      <figure class="proj-figure proj-wide"><a class="proj-paper" href="/assets/img/projects/deco/errors_eth3d_2.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/errors_eth3d_2.webp" alt="Depth error maps on an ETH3D office for VGGT-Ω, EPO + Any2Full and DeCo" width="2047" height="428" loading="lazy"></a></figure>
+    </div>
+
+    <div id="epo-scannetpp" role="tabpanel" aria-labelledby="epo-tab-scannetpp" hidden>
+      <div class="proj-table-wrap">
+        <table class="proj-table">
+          <thead>
+            <tr><th rowspan="2">Method</th><th>Pose (%) ↑</th><th colspan="4">Depth F1 (%) ↑</th><th rowspan="2">Time (s) ↓</th></tr>
+            <tr><th>5°</th><th>2 cm</th><th>5 cm</th><th>10 cm</th><th>20 cm</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VGGT-Ω</td><td>47.8</td><td>48.8</td><td>68.5</td><td>77.0</td><td>86.7</td><td>–</td></tr>
+            <tr><td>VGGT-Ω + BA</td><td class="is-second">67.2</td><td>53.5</td><td>83.5</td><td>93.7</td><td>97.9</td><td>93.5</td></tr>
+            <tr><td>EPO</td><td class="is-best">87.6</td><td class="is-second">60.4</td><td class="is-second">89.6</td><td class="is-best">97.3</td><td class="is-best">99.4</td><td class="is-best">5.0</td></tr>
+            <tr><td>EPO + Any2Full</td><td class="is-best">87.6</td><td>50.9</td><td>78.2</td><td>90.4</td><td>96.3</td><td>24.6</td></tr>
+            <tr class="is-ours"><td>DeCo</td><td class="is-best">87.6</td><td class="is-best">67.5</td><td class="is-best">90.2</td><td class="is-second">96.9</td><td class="is-second">99.2</td><td class="is-second">5.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="proj-figure proj-wide"><a class="proj-paper" href="/assets/img/projects/deco/errors_scannetpp_4.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/errors_scannetpp_4.webp" alt="Depth error maps on a ScanNet++ office for VGGT-Ω, EPO + Any2Full and DeCo" width="2047" height="428" loading="lazy"></a></figure>
+      <figure class="proj-figure proj-wide"><a class="proj-paper" href="/assets/img/projects/deco/errors_scannetpp_3.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/errors_scannetpp_3.webp" alt="Depth error maps on a ScanNet++ bathroom for VGGT-Ω, EPO + Any2Full and DeCo" width="2047" height="428" loading="lazy"></a></figure>
+    </div>
+
+    <div id="epo-amd" role="tabpanel" aria-labelledby="epo-tab-amd" hidden>
+      <div class="proj-table-wrap">
+        <table class="proj-table">
+          <thead>
+            <tr><th rowspan="2">Method</th><th>Pose (%) ↑</th><th colspan="4">Depth F1 (%) ↑</th><th rowspan="2">Time (s) ↓</th></tr>
+            <tr><th>5°</th><th>0.5 m</th><th>1 m</th><th>2 m</th><th>5 m</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VGGT-Ω</td><td>70.9</td><td>23.9</td><td>47.2</td><td>71.8</td><td class="is-second">90.2</td><td>–</td></tr>
+            <tr><td>VGGT-Ω + BA</td><td>77.8</td><td>23.6</td><td>42.0</td><td>59.8</td><td>79.0</td><td>169.4</td></tr>
+            <tr><td>EPO</td><td class="is-second">86.5</td><td>30.2</td><td>52.5</td><td>72.3</td><td>89.3</td><td class="is-second">5.9</td></tr>
+            <tr><td>EPO + Any2Full</td><td class="is-second">86.5</td><td class="is-second">33.5</td><td class="is-second">55.4</td><td class="is-second">74.2</td><td>89.2</td><td>30.3</td></tr>
+            <tr class="is-ours"><td>DeCo</td><td class="is-best">87.8</td><td class="is-best">38.6</td><td class="is-best">62.1</td><td class="is-best">79.6</td><td class="is-best">91.6</td><td class="is-best">5.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="proj-figure proj-wide"><a class="proj-paper" href="/assets/img/projects/deco/errors_aerialmegadepth_3.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/errors_aerialmegadepth_3.webp" alt="Depth error maps on an AerialMegaDepth view of the Brandenburg Gate for VGGT-Ω, EPO + Any2Full and DeCo" width="2047" height="380" loading="lazy"></a></figure>
+      <figure class="proj-figure proj-wide"><a class="proj-paper" href="/assets/img/projects/deco/errors_aerialmegadepth_2.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/errors_aerialmegadepth_2.webp" alt="Depth error maps on an AerialMegaDepth view of St. Peter's Square for VGGT-Ω, EPO + Any2Full and DeCo" width="2047" height="380" loading="lazy"></a></figure>
+    </div>
+
+  </div>
+
+  <div id="res-sfm" role="tabpanel" aria-labelledby="res-tab-sfm" class="proj-panel" hidden>
+    <p>
+      MP-SfM with SuperPoint + LightGlue and MoGe-2 depth, where the rows differ only in how depth is refined. DeCo uses 16 basis maps plus a scale,
+      where MP-SfM's dense refinement has 1.6 million unknowns per image. Pose AUC at 1° and 5°, averaged over three runs, on subsets with little and
+      much visual overlap.
+    </p>
+    <div class="proj-table-wrap">
+      <table class="proj-table">
+        <thead>
+          <tr><th rowspan="2">Depth refinement</th><th rowspan="2">Unknowns per image</th><th colspan="2">ETH3D, &lt;30% overlap</th><th colspan="2">ETH3D, all</th><th colspan="2">SMERF, low overlap</th><th colspan="2">SMERF, high overlap</th></tr>
+          <tr><th>1°</th><th>5°</th><th>1°</th><th>5°</th><th>1°</th><th>5°</th><th>1°</th><th>5°</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Scale</td><td>1</td><td>53.2</td><td>77.4</td><td>70.6</td><td>87.2</td><td>5.5</td><td>25.1</td><td>33.6</td><td>63.0</td></tr>
+          <tr><td>Dense (MP-SfM)</td><td>1.6M</td><td class="is-second">56.9</td><td class="is-second">79.5</td><td class="is-second">73.9</td><td class="is-best">88.3</td><td class="is-second">5.6</td><td class="is-second">25.2</td><td class="is-second">43.2</td><td class="is-second">68.1</td></tr>
+          <tr class="is-ours"><td>DeCo</td><td>17</td><td class="is-best">59.9</td><td class="is-best">79.9</td><td class="is-best">74.5</td><td class="is-second">88.0</td><td class="is-best">6.8</td><td class="is-best">26.4</td><td class="is-best">53.5</td><td class="is-best">74.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="proj-caption">Pose AUC in %, higher is better.</p>
+  </div>
+
+  <div id="res-ba" role="tabpanel" aria-labelledby="res-tab-ba" class="proj-panel" hidden>
+    <p>
+      Bundle adjustment on BLASt3R tracks, optimizing an affine log-depth per image (0) or 15 extra basis coefficients (15). BLASt3R's basis comes from a
+      network head trained for the purpose. DeCo reads its basis off VGGT-Ω's last layer, with no training. The two depth networks differ, so compare
+      within each pair.
+    </p>
+    <div class="proj-table-wrap">
+      <table class="proj-table">
+        <thead>
+          <tr><th rowspan="2">Depth and basis</th><th colspan="4">ETH3D</th><th colspan="4">ScanNet++</th></tr>
+          <tr><th>Pose 1°</th><th>F1 5 cm</th><th>F1 20 cm</th><th>Time (s)</th><th>Pose 1°</th><th>F1 5 cm</th><th>F1 20 cm</th><th>Time (s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BLASt3R, affine (0)</td><td>84.2</td><td>66.1</td><td>89.8</td><td>60.6</td><td>91.6</td><td>92.7</td><td>99.3</td><td>334.3</td></tr>
+          <tr><td>BLASt3R, learned basis (15)</td><td>83.9</td><td>72.3</td><td>92.0</td><td>69.0</td><td>91.0</td><td>95.1</td><td>99.5</td><td>376.1</td></tr>
+          <tr class="is-group"><td>VGGT-Ω, affine (0)</td><td>84.2</td><td>64.1</td><td>88.8</td><td>42.2</td><td>91.6</td><td>86.0</td><td>98.8</td><td>265.3</td></tr>
+          <tr class="is-ours"><td>VGGT-Ω, DeCo basis (15)</td><td>84.3</td><td>65.9</td><td>89.1</td><td>48.9</td><td>91.6</td><td>88.8</td><td>99.0</td><td>315.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="proj-caption">Pose AUC and depth F1 in %, higher is better. Time is the mean per scene on one A100.</p>
+  </div>
+
+  <div id="res-completion" role="tabpanel" aria-labelledby="res-tab-completion" class="proj-panel" hidden>
+    <p>
+      Fitting monodepth predictions to <i>K</i> ground-truth depths per image on ETH3D, with DeCo (17 unknowns) or an affine fit (2). DeCo is better for
+      every network and every number of samples. AbsRel in %, on held-out pixels, or on all pixels when fitting to all of them.
+    </p>
+    <div class="proj-table-wrap">
+      <table class="proj-table">
+        <thead>
+          <tr><th rowspan="2">Depth network</th><th colspan="2"><i>K</i> = 100</th><th colspan="2"><i>K</i> = 500</th><th colspan="2">All points</th></tr>
+          <tr><th>Affine</th><th>DeCo</th><th>Affine</th><th>DeCo</th><th>Affine</th><th>DeCo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VGGT-Ω</td><td>1.66</td><td class="is-best">1.38</td><td>1.64</td><td class="is-best">1.28</td><td>1.64</td><td class="is-best">1.23</td></tr>
+          <tr><td>DA3-Mono</td><td>4.28</td><td class="is-best">4.03</td><td>4.25</td><td class="is-best">3.48</td><td>4.24</td><td class="is-best">3.35</td></tr>
+          <tr><td>UniDepth v2</td><td>3.02</td><td class="is-best">2.57</td><td>3.00</td><td class="is-best">2.31</td><td>2.99</td><td class="is-best">2.13</td></tr>
+          <tr><td>MoGe-2</td><td>2.84</td><td class="is-best">2.07</td><td>2.81</td><td class="is-best">1.90</td><td>2.81</td><td class="is-best">1.83</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="proj-caption">AbsRel in %, lower is better. UniDepth v2 and MoGe-2 are given the ground-truth focal length.</p>
+    <figure class="proj-figure proj-wide">
+      <a class="proj-paper" href="/assets/img/projects/deco/completion_kicker.webp" target="_blank" rel="noopener"><img src="/assets/img/projects/deco/completion_kicker.webp" alt="MoGe-2 depth on an ETH3D office fitted to 100 ground-truth samples: relative error with an affine fit and with DeCo" width="1532" height="417" loading="lazy"></a>
+      <figcaption>MoGe-2 on an ETH3D office, fitted to 100 ground-truth samples (white dots). AbsRel drops from 3.41% with an affine fit to 1.86% with DeCo.</figcaption>
+    </figure>
+  </div>
 </section>

@@ -1107,7 +1107,7 @@ html[data-theme="dark"] .proj {
 }
 
 .proj-teaser {
-  margin: 0 0 3rem;
+  margin: 0;
 
   img {
     width: 100%;
@@ -1198,9 +1198,504 @@ html[data-theme="dark"] .proj {
   }
 }
 
+/* Before/after slider ---------------------------------------------------- */
+
+.proj-compare {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  touch-action: pan-y;
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // The divider line.
+  &::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    transform: translateX(-1px);
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    content: "";
+    pointer-events: none;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--proj-a);
+    outline-offset: 3px;
+  }
+}
+
+.proj-compare .proj-compare-before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.proj-compare-label {
+  position: absolute;
+  top: 0.75rem;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 17, 23, 0.74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.75rem;
+  pointer-events: none;
+
+  &.is-before {
+    left: 0.75rem;
+  }
+
+  &.is-after {
+    right: 0.75rem;
+  }
+}
+
+.proj-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: #1f2937;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.proj-compare-range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.proj-colorbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  color: var(--global-text-color-light);
+  font-size: 0.75rem;
+}
+
+.proj-colorbar-bar {
+  width: 160px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #313695, #4575b4, #74add1, #abd9e9, #e0f3f8, #ffffbf, #fee090, #fdae61, #f46d43, #d73027, #a50026);
+}
+
+.proj-colorbar-label {
+  margin-left: 0.35rem;
+}
+
+/* Headline numbers ----------------------------------------------------- */
+
+.proj-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 2rem 0 3rem;
+  overflow: hidden;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  background: var(--global-card-bg-color);
+}
+
+.proj-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem 1.05rem;
+
+  & + .proj-stat {
+    border-left: 1px solid var(--global-divider-color);
+  }
+}
+
+.proj-stat-value {
+  color: var(--proj-a);
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.proj-stat-label {
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* Text blocks ------------------------------------------------------------ */
+
+.proj-lead {
+  color: var(--global-text-color);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.proj h3.proj-h3 {
+  margin: 2.4rem 0 0.5rem;
+  color: var(--global-text-color);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.proj-caption {
+  margin: 0.55rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+/* Affine / DeCo / dense comparison -------------------------------------- */
+
+.proj-spectrum {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 0.75rem;
+  margin: 1.6rem 0 0;
+}
+
+.proj-spectrum-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+
+  &.is-ours {
+    border-color: color-mix(in srgb, var(--proj-a) 45%, transparent);
+    background: color-mix(in srgb, var(--proj-a) 7%, var(--global-card-bg-color));
+    box-shadow: 0 12px 30px -20px color-mix(in srgb, var(--proj-a) 70%, transparent);
+  }
+}
+
+.proj-spectrum-count {
+  color: var(--global-text-color-light);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  .is-ours & {
+    color: var(--proj-a);
+  }
+}
+
+.proj-spectrum-name {
+  color: var(--global-text-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.proj-spectrum-note {
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* Figures ---------------------------------------------------------------- */
+
+.proj-figure {
+  margin: 1.4rem 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--global-text-color-light);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+}
+
+// Wider than the text column on large screens.
+.proj-wide {
+  position: relative;
+  left: 50%;
+  width: min(1060px, calc(100vw - 32px));
+  transform: translateX(-50%);
+}
+
+// Paper figures have white backgrounds: give them a white card in both themes.
+.proj-paper {
+  display: block;
+  padding: 0.6rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
+
+a.proj-paper:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Method cards ------------------------------------------------------------ */
+
+.proj-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+}
+
+.proj-card {
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+
+  h3 {
+    margin: 0.6rem 0 0.4rem;
+    color: var(--global-text-color);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0;
+    color: var(--global-text-color-light);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+}
+
+.proj-card-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--proj-a) 12%, transparent);
+  color: var(--proj-a);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Tabs ------------------------------------------------------------------- */
+
+.proj-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.8rem 0 1.3rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  button {
+    margin-bottom: -1px;
+    padding: 0.6rem 0.9rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--global-text-color);
+    }
+
+    &[aria-selected="true"] {
+      border-bottom-color: var(--proj-a);
+      color: var(--global-text-color);
+      font-weight: 600;
+    }
+  }
+}
+
+.proj-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 0.3rem 0 0.4rem;
+  padding: 0.22rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background: var(--global-code-bg-color);
+
+  button {
+    padding: 0.3rem 0.85rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--global-text-color-light);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--global-text-color);
+    }
+
+    &[aria-selected="true"] {
+      background: var(--global-bg-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      color: var(--global-text-color);
+    }
+  }
+}
+
+.proj-tabs button,
+.proj-pills button {
+  &:focus-visible {
+    outline: 2px solid var(--proj-a);
+    outline-offset: 2px;
+  }
+}
+
+.proj-panel > p:first-child {
+  color: var(--global-text-color-light);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* Tables ----------------------------------------------------------------- */
+
+.proj-table-wrap {
+  margin: 1rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+}
+
+.proj-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--global-text-color);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 0.5rem 0.6rem;
+    border: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  // Only the row-label column is left-aligned. (In the second header row the
+  // first cell is a data column, because the label header spans both rows.)
+  thead tr:first-child th:first-child,
+  tbody td:first-child {
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--global-code-bg-color);
+    color: var(--global-text-color-light);
+    font-size: 0.74rem;
+    font-weight: 600;
+    vertical-align: bottom;
+  }
+
+  thead tr:last-child th {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  tbody tr.is-group td {
+    border-top-width: 2px;
+  }
+
+  td.is-best {
+    color: var(--proj-a);
+    font-weight: 700;
+  }
+
+  td.is-second {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--proj-a) 60%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  tr.is-ours td {
+    background: color-mix(in srgb, var(--proj-a) 7%, transparent);
+  }
+
+  tr.is-ours td:first-child {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 768px) {
+  .proj-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .proj-stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .proj-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .proj-spectrum,
+  .proj-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 576px) {
   .proj-hero {
     padding-top: 2rem;
+  }
+
+  // Keep the two slider labels apart on narrow screens.
+  .proj-compare-label {
+    font-size: 0.7rem;
+
+    &.is-after {
+      top: auto;
+      bottom: 0.75rem;
+    }
   }
 
   .proj-section {
